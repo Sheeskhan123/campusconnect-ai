@@ -1,0 +1,12 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.log
+*.apk
+*.aab
+*.jks
+*.keystore
+.env*
+local.properties
+.gradle/
+build/

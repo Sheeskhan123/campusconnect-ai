@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const {calculate,reverseTarget,percentOf,validPercent}=await import('data:text/javascript;base64,'+readFileSync(new URL('./merit.js',import.meta.url)).toString('base64'));
+const p={ssc:88,hssc:82,test:74};
+for(const [route,expected] of Object.entries({uet:78.6,uetcs:84.4,uop:79.2,aup:84.4,icp:82}))assert(Math.abs(calculate(route,p).total-expected)<1e-9);
+assert.equal(reverseTarget('uet',p,80,100).marks,77);
+assert.equal(reverseTarget('uet',p,100,100).possible,false);
+assert.equal(reverseTarget('uop',p,80,100).marks,76);
+assert.equal(reverseTarget('uet',p,80,12.5),null);
+assert.equal(reverseTarget('aup',p,80,100),null);
+assert.equal(reverseTarget('uet',p,40,100).marks,0);
+for(const [a,b] of [[101,100],[-1,100],[1,0],['',100],[10,'']]) assert.equal(percentOf(a,b),null);
+assert.equal(validPercent(101),null);
+assert.equal(calculate('uet',{ssc:80,hssc:80,test:null}),null);
+assert.equal(percentOf(0,100),0);
+console.log('Passed: five published/academic calculation routes, reverse target, maximum, zero, invalid and missing input handling.');

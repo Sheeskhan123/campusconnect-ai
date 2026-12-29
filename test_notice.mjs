@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const load=(name)=>readFileSync(new URL(name,import.meta.url)).toString('base64');
+const dataURL='data:text/javascript;base64,'+load('./data.js');
+const data=await import(dataURL);
+const apiSource=readFileSync(new URL('./offline-api.js',import.meta.url),'utf8').replace("'./data.js'",JSON.stringify(dataURL));
+const {offlineFetch}=await import('data:text/javascript;base64,'+Buffer.from(apiSource).toString('base64'));
+const ask=async(q,lang='en')=>(await offlineFetch('/api/ask',{body:JSON.stringify({question:q,notices:data.sample,lang})})).json();
+let r=await ask('When is the calculus assessment?');
+assert(r.ids.includes('N-102'));assert(!r.ids.includes('N-101'));assert(r.answer.includes('Block B'));
+r=await ask('unknown zyzx');assert.deepEqual(r.ids,[]);assert(r.answer.includes('will not invent'));
+r=await ask('کیلکولس امتحان','ur');assert(r.ids.includes('N-102'));
+const pair=data.conflicts(data.sample.filter(x=>['N-102','N-103'].includes(x.id)));
+assert.deepEqual(pair,[{a:'N-102',b:'N-103',date:'2027-01-08',start:'11:00',end:'11:30'}]);
+const ics=data.toICS(data.sample.filter(x=>x.id==='N-102'));
+assert(ics.includes('DTSTART:20270108T053000Z'));assert(ics.includes('DTEND:20270108T063000Z'));
+console.log('PASS: current notice retrieval, superseded omission, unknown query, Urdu, overlap and PKT-to-UTC calendar export.');

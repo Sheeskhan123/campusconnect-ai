@@ -1,1 +1,2 @@
-Passed: iPhone 13-size Chromium layout, install guide, manifest, cached service worker, offline reload, data persistence, dashboard preview separation, task and GPA tools, Urdu/Pashto RTL; no external network calls. Not a physical Safari/iPhone installation test.
+Passed: iPhone 13-size Chromium layout, install guide, manifest, cached service worker, offline reload, data persistence, dashboard preview separation, task and GPA tools, Urdu/Pashto RTL; no external network calls. Merit formulas, target solver, invalid inputs and localized offline merit calculator passed. Not a physical Safari/iPhone installation test.
+Passed: five published/academic calculation routes, reverse target, maximum, zero, invalid and missing input handling.
