@@ -1,0 +1,15 @@
+{
+  "id":"./",
+  "name":"CampusConnect AI+ Study Studio",
+  "short_name":"CampusConnect",
+  "description":"Offline-friendly student planner, deadlines, GPA, attendance and focused study.",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#07141d",
+  "theme_color":"#07141d",
+  "icons":[
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}
