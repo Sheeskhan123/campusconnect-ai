@@ -1,2 +1,6 @@
-Passed: iPhone 13-size Chromium layout, install guide, manifest, cached service worker, offline reload, data persistence, dashboard preview separation, task and GPA tools, Urdu/Pashto RTL; no external network calls. Merit formulas, target solver, invalid inputs and localized offline merit calculator passed. Not a physical Safari/iPhone installation test.
-Passed: five published/academic calculation routes, reverse target, maximum, zero, invalid and missing input handling.
+2.4 Campus Help Desk validation:
+PASS: service catalog, multilingual fields, checklist validation, invalid record rejection, workflow status.
+PASS: current notice retrieval, superseded omission, unknown query, Urdu, overlap and PKT-to-UTC export.
+PASS: iPhone-size Chromium layout, install guide, offline service worker reload, data persistence, tasks and GPA, Urdu/Pashto RTL, no external network calls. Help Desk search, checklist, planned/visited/resolved status, persistence and deletion.
+Physical device installations have not been independently tested.
+PASS: exact signed APK assets, native-equivalent CSP, service search, checklist progress, private status tracker, persistence and deletion, English/Urdu/Pashto, no external calls.
