@@ -1,6 +1,7 @@
-2.4 Campus Help Desk validation:
-PASS: service catalog, multilingual fields, checklist validation, invalid record rejection, workflow status.
-PASS: current notice retrieval, superseded omission, unknown query, Urdu, overlap and PKT-to-UTC export.
-PASS: iPhone-size Chromium layout, install guide, offline service worker reload, data persistence, tasks and GPA, Urdu/Pashto RTL, no external network calls. Help Desk search, checklist, planned/visited/resolved status, persistence and deletion.
-Physical device installations have not been independently tested.
-PASS: exact signed APK assets, native-equivalent CSP, service search, checklist progress, private status tracker, persistence and deletion, English/Urdu/Pashto, no external calls.
+CampusConnect 2.5 validation:
+PASS: conservative extraction for explicit ISO dates/time range, AM/PM, invalid/reversed times, Eastern digits, and ambiguous dates left blank.
+PASS: current notice retrieval, superseded omission, unknown query, Urdu, interval overlap and PKT-to-UTC export.
+PASS: real local English photo OCR of a fictional sample, exact title/date/time/venue and source; reviewed event appears in planner, persists after reload.
+PASS: identical OCR workflow after offline PWA reload; ambiguous fields blank; Urdu/Pashto interface RTL. No external calls.
+PASS: actual signed APK assets tested in a native-equivalent mobile Chromium session with local file selection, OCR, review, persistence and CSP.
+Physical Android and Safari device installation or native picker not independently tested. Urdu/Pashto recognition models bundled; broad OCR accuracy not asserted.

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import{parseNotice}from './scanner.js';
+const sample='FICTIONAL NOTICE\nTitle: Programming Lab Assessment\nDate: 2027-01-09\nTime: 10:00 - 11:00 PKT\nVenue: Block C Lab 2\nSource: Demo ICT Department';
+assert.deepEqual(parseNotice(sample),{title:'Programming Lab Assessment',category:'exam',date:'2027-01-09',start:'10:00',end:'11:00',place:'Block C Lab 2',source:'Demo ICT Department'});
+assert.equal(parseNotice('Date: 2027-02-30').date,'');
+assert.equal(parseNotice('Date: 04/05/2027').date,'');
+assert.equal(parseNotice('Meeting 9:30 am to 11:00 am').start,'09:30');
+assert.equal(parseNotice('Meeting 12:30 pm to 1:15 pm').end,'13:15');
+assert.equal(parseNotice('Time: 26:00 - 27:00').start,'');
+assert.equal(parseNotice('Time: 12:00 - 10:00').start,'');
+assert.equal(parseNotice('تاریخ: ۲۰۲۷-۰۱-۰۹').date,'2027-01-09');
+console.log('PASS exact labeled extraction, invalid date, ambiguous date, AM/PM, reversed time, invalid time, Eastern digits');
